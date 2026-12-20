@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Platform sitesi taslağı</title>
+<meta name="description" content="Biz denedik, sen de yapabilirsin. Mesaisi olan iki arkadaşın denediği hobiler: podcast, video ve yazı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
+<link rel="stylesheet" href="css/site.css?v=14">
+<script>try{const t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="atla" href="#sayfa">İçeriğe geç</a>
+
+<header class="ust">
+  <div class="ust-ic">
+    <a class="marka" href="#anasayfa" aria-label="Ana sayfa">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="27" cy="13" r="6" fill="var(--gunes)"/><path d="M2 34 L15 14 L22 24 L27 18 L38 34 Z" fill="var(--cam)"/><path d="M15 14 L19 34 L11 34 Z" fill="var(--cam-koyu)"/></svg>
+      <span data-site-adi>Platform adı</span>
+    </a>
+    <button class="menu-dugme" id="menuDugme" aria-expanded="false" aria-controls="anaMenu">Menü</button>
+    <nav id="anaMenu" class="ana-menu" aria-label="Ana menü">
+      <div class="acilir" id="acilir">
+        <a href="#yasayan">Yaşayan deneyimler</a><button type="button" class="acilir-ok" id="acilirOk" aria-expanded="false" aria-controls="yasayanListe" aria-label="Yaşayan deneyimler listesi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" fill="none"/></svg></button>
+        <div class="acilir-liste" id="yasayanListe"></div>
+      </div>
+      <a href="#arsiv">Arşiv</a>
+      <a href="#denedik">Denediklerimiz</a>
+      <a href="#cagrilar">Çağrılar</a>
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a class="dugme kucuk" href="#iletisim">Bültene yazıl</a>
+    </nav>
+    <button class="tema-dugme" id="radyoDugme" aria-label="Radyoyu aç" title="Radyo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 8l10-5" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="14" r="3" fill="currentColor"/><path d="M6 12h4M6 16h4" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <button class="tema-dugme" id="temaDugme" aria-label="Aydınlık ya da karanlık mod" title="Aydınlık / karanlık">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="sayfa" tabindex="-1"></main>
+
+<footer class="alt">
+  <div class="alt-ic">
+    <div>
+      <p class="alt-marka"><span data-site-adi>Platform adı</span></p>
+      <p>Biz denedik, sen de yapabilirsin. Mesaisi olan iki arkadaşın mesai dışı defteri.</p>
+      <p class="kanallar">
+        <a href="#iletisim">YouTube</a><a href="#iletisim">Spotify</a><a href="#iletisim">Instagram</a><a href="#iletisim">RSS</a>
+      </p>
+    </div>
+    <div>
+      <h2>Site</h2>
+      <p><a href="#arsiv">Arşiv</a><br><a href="#denedik">Denediklerimiz</a><br><a href="#cagrilar">Topluluk çağrıları</a><br><a href="#hakkimizda">Hakkımızda</a><br><a href="#iletisim">İletişim</a></p>
+    </div>
+    <form class="bulten-mini" id="altBulten" novalidate>
+      <h2>Ayda bir mektup</h2>
+      <label for="altEposta">E-posta adresin</label>
+      <div class="satir">
+        <input id="altEposta" name="eposta" type="email" autocomplete="email" placeholder="ad@ornek.com" required>
+        <button class="dugme" type="submit">Yazıl</button>
+      </div>
+      <p class="form-durum" role="status"></p>
+    </form>
+  </div>
+  <p class="taslak-notu">Yayın öncesi tasarım taslağı. İsim seçilmedi, içerikler örnek, formlar hiçbir yere gönderilmez.</p>
+</footer>
+
+<div class="oynatici" id="oynatici" hidden>
+  <button class="oynat" id="oynatDugme" aria-label="Oynat">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path id="oynatSekil" d="M7 5v14l12-7z" fill="currentColor"/></svg>
+  </button>
+  <div class="oy-bilgi">
+    <p class="oy-baslik" id="oyBaslik"></p>
+    <div class="oy-cubuk"><span id="oyDolu"></span></div>
+    <p class="oy-sure"><span id="oyGecen">0:00</span> / <span id="oyToplam">0:00</span> · önizleme, ses dosyası yok</p>
+  </div>
+  <button class="oy-kapat" id="oyKapat" aria-label="Oynatıcıyı kapat">×</button>
+</div>
+
+<script src="js/veri.js?v=14"></script>
+<script src="js/pano-fikirleri.js?v=14"></script>
+<script src="js/fikir-akisi.js?v=14"></script>
+<script src="js/podcast-konulari.js?v=14"></script>
+  <script src="js/vendor/three.min.js?v=147"></script>
+<script src="js/dunya3d.js?v=14"></script>
+<script src="js/dunya.js?v=14"></script>
+<script src="js/site.js?v=14"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
