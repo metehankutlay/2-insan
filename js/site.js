@@ -163,7 +163,7 @@ function fikirBand() {
   const l = V.fikirler || [];
   return l.length ? `<section class="band" aria-labelledby="fikirB"><div class="ic">
     <h2 id="fikirB">Fikir aşamasında</h2>
-    <p>Ortak panomuzdan “dünyaya gönder” dediğimiz, henüz denemediğimiz fikirler. Deneyim fikirleri gezegende, podcast fikirleri Ay'da, Podcast uydusunda duruyor. “Kesin yapın” desteğine bakıyoruz ama hangisine geçeceğimize ikimiz karar veriyoruz.</p>
+    <p>İkimizin de onaylayıp dünyaya gönderdiği, henüz denemediğimiz fikirler. Deneyim fikirleri gezegende, podcast fikirleri Ay'da, Podcast uydusunda duruyor. “Kesin yapın” desteğine bakıyoruz ama hangisine geçeceğimize ikimiz karar veriyoruz.</p>
     <div class="fikir-kartlar">${l.map(fikirKart).join("")}</div>
   </div></section>` : "";
 }

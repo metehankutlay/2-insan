@@ -1,5 +1,7 @@
 /* Fikir akışı: ortak panoda "Dünyaya gönder" denen fikirler buraya düşer.
-   Site panodan okur: araclar/panodan-oku.py, pano/veri.json > dunyaya_gonderilenler listesini
+   Asıl kaynak Fikir Havuzu: ikiniz de "Dünyaya gönder"i onaylayınca fikir
+   https://fikir-havuzu.metehan-kutlay.workers.dev/api/dunya ucunda çıkar; js/yukle.js sayfa açılışında oradan okur.
+   Uca ulaşılamazsa yedek: araclar/panodan-oku.py, pano/veri.json > dunyaya_gonderilenler listesini
    js/pano-fikirleri.js'e kopyalar. O liste panoda varsa (boş bile olsa) aşağıdaki örnekler yerine o kullanılır;
    yoksa örnekler görünür. Panodaki her kayıt aşağıdaki alanları taşır.
    Her fikir dünyada "spawn" olur: deneyim fikirleri gezegende, podcast fikirleri Ay'da (Podcast uydusu).
@@ -34,8 +36,9 @@ window.FIKIR_AKISI = {
 
 /* Akışı siteye bağla: fikirleri ve gezegendeki yerlerini ekle */
 {
-  const V = window.VERI, P = window.PANO_FIKIRLERI;
-  const A = P && P.bagli ? P : window.FIKIR_AKISI;
+  // Kaynak sırası: Fikir Havuzu ucu (js/yukle.js) → pano (js/pano-fikirleri.js) → bu dosyadaki örnekler
+  const V = window.VERI, H = window.HAVUZ_FIKIRLERI, P = window.PANO_FIKIRLERI;
+  const A = H && H.bagli ? H : P && P.bagli ? P : window.FIKIR_AKISI;
   const kare = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
   const uzak = (a, b) => Math.acos(Math.max(-1, Math.min(1,
     Math.sin(a.enlem * Math.PI / 180) * Math.sin(b.enlem * Math.PI / 180) +
